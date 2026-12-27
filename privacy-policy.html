@@ -17,42 +17,56 @@
 <body>
   <div class="container">
     <h1>Politica de confidențialitate — Agenda SIME</h1>
-    <p class="muted">Ultima actualizare: 17.12.2026</p>
+    <p class="muted">Ultima actualizare: 27.12.2026</p>
 
     <h2>1. Statutul de client mobil neoficial</h2>
-    <p>Aplicația mobilă <strong>«Agenda SIME»</strong> este un client neoficial independent, dezvoltat pentru comoditatea elevilor și părinților din colegiile și centrele de excelență din Republica Moldova. Aplicația nu este afiliată Ministerului Educației și Cercetării și nu înlocuiește portalul oficial <code>https://agenda.sime.md</code>.</p>
+    <p>Aplicația mobilă <strong>«Agenda SIME»</strong> este un client neoficial independent, dezvoltat pentru comoditatea elevilor și părinților din școlile, liceele, colegiile și centrele de excelență din Republica Moldova. Aplicația nu este afiliată Ministerului Educației și Cercetării și nu înlocuiește portalul oficial <code>https://agenda.sime.md</code>.</p>
 
-    <h2>2. Fără servere intermediare (Zero-Server-Storage)</h2>
-    <p>Toate solicitările HTTPS sunt efectuate direct de pe telefonul dvs. către portalul oficial <code>https://agenda.sime.md/ords</code>. Aplicația nu deține servere proprii de stocare a datelor și nu colectează, nu stochează și nu transmite numele de utilizator, parolele, notele sau datele personale către dezvoltator sau părți terțe.</p>
+    <h2>2. Conexiune directă cu agenda.sime.md</h2>
+    <p>Datele de autentificare (utilizator și parolă), notele, orarul, numele, IDNP-ul, data nașterii și mesajele profesorilor sunt transmise direct între telefonul dvs. și portalul oficial <code>https://agenda.sime.md/ords</code>. Aceste date <strong>nu sunt transmise și nu sunt stocate</strong> pe serverele dezvoltatorului sau ale părților terțe.</p>
 
-    <h2>3. Stocarea locală pe dispozitiv</h2>
-    <p>Datele de autentificare și copia în cache a orarului și notelor sunt păstrate exclusiv local în memoria telefonului dvs. pentru acces rapid și mod offline. La deconectarea din cont sau dezinstalarea aplicației, toate datele locale sunt șterse complet.</p>
+    <h2>3. Sincronizare auxiliară în cloud a bifelor pentru teme</h2>
+    <p>Pentru sincronizarea bifelor de efectuare a temelor între dispozitivele familiei este utilizat un serviciu cloud auxiliar al dezvoltatorului (<strong>Cloudflare Workers + Cloudflare D1</strong>, regiunea Europa de Est <code>EEUR</code>). Sunt transmise doar <strong>date pseudonime</strong>: o cheie ireversibilă <code>SHA-256</code> (calculată pe dispozitiv din codul elevului și data nașterii; codul și data nu sunt trimise pe server), un hash scurt unidirecțional al temei (<code>hw-...</code>), starea «efectuat / neefectuat» și ora modificării (cel mult 120 de bife recente per elev). Numele, școala, clasa, disciplinele, notele și textul temelor nu sunt transmise în cloud.</p>
+    <p>Fiecare bifă este ștearsă automat în cel mult <strong>120 de zile</strong> (curățare zilnică automată). Stocarea jurnalelor de cereri (invocation logs) pe server este dezactivată, iar adresele IP nu sunt colectate sau salvate de aplicație. Sincronizarea poate fi dezactivată oricând, iar bifele din cloud pot fi șterse din «Setări → Sincronizare teme bifate». Deconectarea din cont nu șterge automat bifele din cloud pentru a nu le reseta pe celelalte dispozitive ale familiei; solicitările de ștergere pot fi trimise și la <code>agendasime.support@gmail.com</code>.</p>
 
-    <h2>4. Securitate și feedback voluntar</h2>
-    <p>În secțiunea Setări puteți activa opțional blocarea cu un cod PIN din 4 cifre. La trimiterea voluntară a unui mesaj prin formularul de Feedback, se transmite doar textul mesajului dvs., versiunea aplicației și limba — fără date de autentificare sau note.</p>
+    <h2>4. Stocarea locală și codul PIN</h2>
+    <p>Datele de autentificare și copia în cache a orarului și notelor sunt păstrate exclusiv local în memoria telefonului dvs. pentru acces rapid și mod offline. În secțiunea Setări puteți activa opțional blocarea cu un cod PIN din 4 cifre. La deconectarea din cont sau dezinstalarea aplicației, toate datele locale sunt șterse complet.</p>
 
-    <h2>5. Susținere voluntară (Google Play Billing)</h2>
+    <h2>5. Feedback voluntar și diagnostic tehnic</h2>
+    <p>La trimiterea voluntară a unui mesaj prin formularul de Feedback, sunt transmise textul mesajului, până la 4 capturi de ecran atașate de dvs., categoria, versiunea aplicației, platforma și limba. La trimiterea manuală a diagnosticului tehnic de pe ecranul de autentificare, este transmisă structura anonimizată a paginii HTML fără date personale. Aceste mesaje trec prin releul Cloudflare Worker și sunt livrate dezvoltatorului în Telegram fără a fi salvate în baza de date D1.</p>
+
+    <h2>6. Susținere voluntară (Google Play Billing)</h2>
     <p>Orice contribuție financiară din secțiunea Setări este complet voluntară și este procesată exclusiv prin <strong>Google Play Billing</strong>. Aplicația nu colectează și nu stochează date bancare, păstrând doar local confirmarea temelor vizuale de susținător.</p>
+
+    <h2>7. Contact</h2>
+    <p>Pentru întrebări privind confidențialitatea, funcționarea aplicației sau ștergerea datelor din cloud: <code>agendasime.support@gmail.com</code>.</p>
 
     <hr />
 
     <h1>Политика конфиденциальности — SIME Дневник</h1>
-    <p class="muted">Последнее обновление: 17.12.2026</p>
+    <p class="muted">Последнее обновление: 27.12.2026</p>
 
     <h2>1. Статус неофициального клиента</h2>
-    <p>Мобильное приложение <strong>«Agenda SIME / SIME Дневник»</strong> является независимым неофициальным клиентским приложением для учащихся и родителей колледжей Республики Молдова. Приложение не связано с Министерством образования и исследований РМ и использует официальный портал <code>https://agenda.sime.md</code>.</p>
+    <p>Мобильное приложение <strong>«Agenda SIME / SIME Дневник»</strong> является независимым неофициальным клиентским приложением для учащихся и родителей школ, лицеев, колледжей и центров передового опыта Республики Молдова. Приложение не связано с Министерством образования и исследований РМ и не заменяет официальный портал <code>https://agenda.sime.md</code>.</p>
 
-    <h2>2. Отсутствие промежуточных серверов (Zero-Server-Storage)</h2>
-    <p>Приложение работает исключительно по схеме прямого соединения между вашим смартфоном и официальным сервером <code>https://agenda.sime.md/ords</code>. У приложения нет собственного бэкенд-сервера или базы данных. Ваши логины, пароли, оценки и расписание никогда не передаются разработчику или третьим лицам.</p>
+    <h2>2. Прямое соединение с agenda.sime.md</h2>
+    <p>Учётные данные (логин и пароль), оценки, расписание, ФИО, IDNP, дата рождения и сообщения учителей передаются напрямую между вашим смартфоном и официальным порталом <code>https://agenda.sime.md/ords</code>. Эти данные <strong>не передаются и не хранятся</strong> на серверах разработчика или третьих лиц.</p>
 
-    <h2>3. Локальное хранение данных</h2>
-    <p>Учётные данные и кэш расписания/оценок сохраняются только во внутренней памяти вашего смартфона. При выходе из аккаунта или удалении приложения все локальные данные полностью стираются.</p>
+    <h2>3. Вспомогательная облачная синхронизация отметок ДЗ</h2>
+    <p>Для синхронизации галочек выполнения домашних заданий между устройствами семьи используется вспомогательный облачный сервис разработчика (<strong>Cloudflare Workers + Cloudflare D1</strong>, регион Восточной Европы <code>EEUR</code>). В него передаются только <strong>псевдонимные данные</strong>: необратимый ключ <code>SHA-256</code> (вычисляется на устройстве из кода ученика и даты рождения; сами код и дата на сервер не отправляются), короткий односторонний хэш задания (<code>hw-...</code>), отметка «выполнено / не выполнено» и время изменения (не более 120 последних отметок на ученика). ФИО, школа, класс, предметы, оценки и тексты заданий в облако не передаются.</p>
+    <p>Каждая отметка автоматически удаляется не позднее чем через <strong>120 дней</strong> (ежедневная автоочистка). Хранение журналов запросов (invocation logs) на сервере отключено, IP-адреса приложением не собираются и не сохраняются. Синхронизацию можно в любой момент отключить, а облачные отметки удалить кнопкой в разделе «Настройки → Синхронизация отметок ДЗ». При выходе из аккаунта облачные отметки автоматически не удаляются, чтобы не сбрасываться на другом устройстве семьи; запрос на удаление также можно направить на <code>agendasime.support@gmail.com</code>.</p>
 
-    <h2>4. Безопасность и добровольная обратная связь</h2>
-    <p>В настройках можно включить защиту 4-значным PIN-кодом. При добровольной отправке сообщения через форму «Обратная связь» передаётся только текст вашего отзыва, версия приложения и язык интерфейса — без логинов, паролей и учебных данных.</p>
+    <h2>4. Локальное хранение данных и PIN-код</h2>
+    <p>Учётные данные и кэш расписания/оценок сохраняются только во внутренней памяти вашего смартфона для быстрого запуска и офлайн-доступа. В настройках можно включить защиту 4-значным PIN-кодом. При выходе из аккаунта или удалении приложения все локальные данные полностью стираются с устройства.</p>
 
-    <h2>5. Добровольная поддержка (Google Play Billing)</h2>
+    <h2>5. Добровольная обратная связь и техническая диагностика</h2>
+    <p>При добровольной отправке сообщения через форму «Обратная связь» передаётся текст вашего отзыва, до 4 прикреплённых вами скриншотов, категория, версия приложения, платформа и язык интерфейса. При ручной отправке технической диагностики на экране входа передаётся обезличенная структура HTML-страницы портала без персональных данных. Эти сообщения проходят через ретранслятор Cloudflare Worker и доставляются разработчику в Telegram без записи в базу данных D1.</p>
+
+    <h2>6. Добровольная поддержка (Google Play Billing)</h2>
     <p>Финансовая поддержка проекта в разделе «Настройки» является полностью добровольной и обрабатывается исключительно через <strong>Google Play Billing</strong>. Приложение не запрашивает и не хранит банковские данные, сохраняя только локальный статус визуальных акцентов.</p>
+
+    <h2>7. Контакты</h2>
+    <p>По вопросам конфиденциальности, работы приложения или удаления облачных отметок обращайтесь: <code>agendasime.support@gmail.com</code>.</p>
   </div>
 </body>
 </html>
